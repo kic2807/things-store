@@ -10,7 +10,7 @@ sidecar that joins Transmission's network namespace.
   (`transmission_server_1:9091`) and Caddy keep working.
 - Nothing else on the Umbrel is affected.
 
-Its web UI is [Transmission Next UI](https://github.com/hisproc/transmission-next-ui)
+Its web UI is [Combustion](https://github.com/Secretmapper/combustion)
 for the same Transmission: this app's icon (port 30107) opens it, and
 Transmission's own icon keeps the stock UI. See [Web UI](#web-ui).
 
@@ -20,7 +20,7 @@ Transmission's own icon keeps the stock UI. See [Web UI](#web-ui).
 |---------|-------|------|
 | `tailscale` | `tailscale/tailscale` | `network_mode: "container:transmission_server_1"`; kill switch, then Tailscale, then the exit node |
 | `watchdog` | `docker:cli` | reattaches `tailscale` when Transmission is recreated or starts later; **uses the Docker socket** |
-| `web` | `ghcr.io/kic2807/transmission-next-ui` | Transmission Next UI; passes `/transmission/rpc` to `transmission_server_1:9091` |
+| `web` | `ghcr.io/kic2807/combustion` | Combustion; passes `/transmission/rpc` to `transmission_server_1:9091` |
 
 **Kill switch.** Before tailscaled starts, the sidecar puts a `KILLSWITCH`
 chain into Transmission's `OUTPUT` (filter table; Docker's DNS rules in the
@@ -74,11 +74,11 @@ step 5.
 
 ## Web UI
 
-`web` serves the release files of
-[hisproc/transmission-next-ui](https://github.com/hisproc/transmission-next-ui)
-with Caddy (image built in this repo by
-`.github/workflows/build-transmission-next-ui.yml`, tag
-`<release>-r<revision>`). The page calls `/transmission/rpc` on its own
+`web` serves the prebuilt files of
+[Secretmapper/combustion](https://github.com/Secretmapper/combustion) (its
+`release` branch, v0.6.4) with Caddy (image built in this repo by
+`.github/workflows/build-combustion.yml`, tag `<version>-r<revision>`; the
+upstream commit is pinned there). The page calls `/transmission/rpc` on its own
 address, which Caddy passes to `transmission_server_1:9091` with that Host
 header (the one Radarr/Sonarr use). It is the same Transmission, so torrents,
 settings and the VPN are shared with the stock UI.
@@ -87,8 +87,10 @@ settings and the VPN are shared with the stock UI.
 - Outside: things-caddy's `download.` host →
   `things-transmission-vpn_web_1:8080` (private, LAN/Tailscale only, see the
   Caddyfile example).
-- Upstream calls the project early and not fully tested. Minor and major
-  updates get a PR to review; patches merge automatically.
+- Combustion has not changed upstream since 2018 (v0.6.4). It talks to
+  Transmission's RPC, which Transmission keeps compatible; the build checks a
+  real Transmission. If a future Transmission breaks it, the stock UI
+  (Transmission's own icon) still works.
 
 The watchdog's own `docker compose` call adds a stub `app_proxy` image:
 umbrelOS supplies that service's image from its own file, and compose
@@ -172,7 +174,7 @@ rejects the project without one.
 5. **Reboot** the Umbrel, then repeat test 2.
 6. **Radarr/Sonarr → Transmission** test passes, and the Umbrel UI opens
    Transmission.
-7. **Web UI:** this app's icon opens Transmission Next UI and lists the same
+7. **Web UI:** this app's icon opens Combustion and lists the same
    torrents; `https://download.<domain>:30443` does too once Caddy points
    there. Then repeat test 4 (the watchdog still recreates the sidecar).
 

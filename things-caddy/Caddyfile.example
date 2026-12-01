@@ -84,7 +84,7 @@
 	# 	import private
 	# 	reverse_proxy prowlarr_server_1:9696
 	# }
-	# Transmission Next UI from things-transmission-vpn; for Transmission's
+	# Combustion (web UI) from things-transmission-vpn; for Transmission's
 	# stock UI use transmission_server_1:9091 instead.
 	# @download host download.example.com
 	# handle @download {

@@ -6,8 +6,7 @@ version: "3.7"
 # Private ranges (Umbrel apps, Caddy, LAN) stay direct, so the Umbrel UI,
 # Radarr/Sonarr (transmission_server_1:9091) and Caddy keep working.
 #
-# The `web` service serves Transmission Next UI (hisproc/transmission-next-ui)
-# and passes /transmission/rpc to transmission_server_1:9091; this app's icon
+# The `web` service serves Combustion (Secretmapper/combustion) and passes /transmission/rpc to transmission_server_1:9091; this app's icon
 # opens it. Transmission's own icon keeps the stock UI.
 
 services:
@@ -17,9 +16,9 @@ services:
       APP_PORT: 8080
 
   web:
-    # Upstream release files served by Caddy, built in this repo
-    # (.github/workflows/build-transmission-next-ui.yml).
-    image: ghcr.io/kic2807/transmission-next-ui:0.3.5-r1@sha256:ee8694921b81f9e2a62cacd2c5ae217f02bd2da4ddf916bcb0941966a22f807a
+    # Upstream's prebuilt files served by Caddy, built in this repo
+    # (.github/workflows/build-combustion.yml).
+    image: ghcr.io/kic2807/combustion:0.6.4-r1@sha256:c5a27f919767fe901dc8cdefe1d46405f8cd1789d90181a3b9adff8288522500
     restart: on-failure
 
   # Reattaches the sidecar when Transmission is recreated (Umbrel stop/start,

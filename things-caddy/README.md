@@ -245,7 +245,7 @@ Alternatives not used (kept for reference):
 | `movies.` | `radarr_server_1:7878` | private, Radarr login |
 | `shows.` | `sonarr_server_1:8989` | private, Sonarr login |
 | `indexer.` | `prowlarr_server_1:9696` | private, Prowlarr login |
-| `download.` | `things-transmission-vpn_web_1:8080` (Transmission Next UI; stock UI: `transmission_server_1:9091`) | private, no login |
+| `download.` | `things-transmission-vpn_web_1:8080` (Combustion; stock UI: `transmission_server_1:9091`) | private, no login |
 | `sideload.` | `/wisp/*` → `things-sideimpactor_wisp_1:8080`, rest → `things-sideimpactor_web_1:3000` | private, no login |
 
 Targets are the official apps' `app_proxy` `APP_HOST`/`APP_PORT` values in
