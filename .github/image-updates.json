@@ -53,11 +53,6 @@
       "tag": "^(?P<v>\\d+\\.\\d+\\.\\d+)-r(?P<r>\\d+)$",
       "automerge": ["patch", "build"]
     },
-    "ghcr.io/kic2807/transmission-next-ui": {
-      "_comment": "Removed from things-transmission-vpn (replaced by combustion); kept until the app no longer pins it.",
-      "tag": "^(?P<v>\\d+\\.\\d+\\.\\d+)-r(?P<r>\\d+)$",
-      "always_review": ["major", "minor", "patch", "build"]
-    },
     "ghcr.io/immich-app/immich-machine-learning": {
       "_comment": "OpenVINO variant for things-immich-ml. Must match the version of Umbrel's official Immich app, so every update is a PR: merge it once Umbrel's Immich has the same version.",
       "tag": "^v(?P<v>\\d+\\.\\d+\\.\\d+)-openvino$",

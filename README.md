@@ -24,7 +24,7 @@ The apps show up under **Haus Things App Store**.
 | [things-cloudflare-ddns](things-cloudflare-ddns/README.md) | 1.17.1 | — (30101 placeholder) | Keeps Cloudflare DNS records on this server's public IP. No web UI. | `.env` |
 | [things-caddy](things-caddy/README.md) | 2.11.7-1 | 30080, 30443 (30104 placeholder) | Reverse proxy: wildcard certificate (Cloudflare DNS), LAN/Tailscale-only private apps. No web UI. | `.env` + Caddyfile |
 | [things-gitea-act-runner](things-gitea-act-runner/README.md) | 5.1.0 | — (30102 placeholder) | Gitea Actions runner with its own Docker-in-Docker. No web UI. **Not used: needs a Gitea server, which this setup no longer has. Do not install.** Kept just in case. | `.env` |
-| [things-transmission-vpn](things-transmission-vpn/README.md) | 1.104.1 | 30107 | Add-on for the official Transmission app: Mullvad exit node + kill switch via a Tailscale sidecar, and Transmission Next UI as its web UI. Uses the Docker socket (watchdog). | `.env` |
+| [things-transmission-vpn](things-transmission-vpn/README.md) | 1.104.1 | 30107 | Add-on for the official Transmission app: Mullvad exit node + kill switch via a Tailscale sidecar, and Combustion as its web UI. Uses the Docker socket (watchdog). | `.env` |
 | [things-stump](things-stump/README.md) | nightly | 10801 | Comics, manga and ebook server (OPDS, Kobo/KOReader sync), nightly builds. | none |
 | [things-sideimpactor](things-sideimpactor/README.md) | 2026.0729.0513 | — (30108 placeholder) | Sign and install IPA files on an iPhone from the browser (WebUSB), with an Apple-only Wisp relay. HTTPS via Caddy only. | none |
 | [things-band-backup](things-band-backup/README.md) | 2.5.0 | — (30103 placeholder) | BAND → Immich backup and schedule-photo → calendar bot. No web UI. | `.env` |
@@ -115,7 +115,7 @@ needed, just **Merge**). A change needs review when:
 | aaronleopold/stump (`nightly`) | none: follows the tag's digest | — | every new build |
 | ghcr.io/kic2807/sideimpactor | built here from upstream main (`.github/workflows/build-sideimpactor.yml`) | — | all |
 | ghcr.io/kic2807/wisp-relay | built here (`.github/workflows/build-wisp-relay.yml`) | — | all |
-| ghcr.io/kic2807/transmission-next-ui | hisproc/transmission-next-ui releases (built here, `.github/workflows/build-transmission-next-ui.yml`) | major, minor | patch, rebuild |
+| ghcr.io/kic2807/combustion | Secretmapper/combustion, pinned commit (built here, `.github/workflows/build-combustion.yml`) | — | rebuild |
 | ghcr.io/immich-app/immich-machine-learning (`-openvino`) | immich-app/immich releases | every update (match Umbrel's Immich) | — |
 | ghcr.io/cleanuparr/cleanuparr | GitHub releases | major, minor (minor releases can be breaking) | patch |
 | ghcr.io/kic2807/caddy-cloudflare | caddyserver/caddy releases | major | patch, plugin-only rebuild |
