@@ -2,7 +2,7 @@ manifestVersion: 1
 id: things-transmission-vpn
 category: networking
 name: Transmission VPN
-version: "1.104.7-4"
+version: "1.106.3"
 tagline: Route the official Transmission app through a Mullvad exit node
 icon: https://raw.githubusercontent.com/kic2807/things-store/main/things-transmission-vpn/icon.svg
 description: >-
@@ -11,7 +11,7 @@ description: >-
 
   This app's icon opens Combustion, a clean web interface for the same Transmission; Transmission's own icon keeps the stock interface. Create ~/umbrel/app-data/things-transmission-vpn/data/.env (TS_AUTHKEY, EXIT_NODE) before installing. A watchdog service uses the Docker socket to recreate the sidecar when Transmission is recreated; see the README in the store repository.
 releaseNotes: >-
-  The web UI is now Combustion instead of Transmission Next UI. Torrents and settings are unchanged (same Transmission).
+  Updated images: tailscale/tailscale v1.104.7 -> v1.106.3.
 
 developer: Tailscale
 website: https://tailscale.com
