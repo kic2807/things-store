@@ -125,7 +125,7 @@ services:
   # keeps one Sunshine application per installed Steam game (0.2.0+).
   # Public package (built from the private repository), no login needed.
   orbit-agent:
-    image: ghcr.io/kic2807/orbit-agent:0.17.1@sha256:fa40eaf69fbe94a644ffb5de7fa800f1c6b86c099c08030b3296c8d931653454
+    image: ghcr.io/kic2807/orbit-agent:0.18.0@sha256:4033b016fdb5b122d706cba4bb3e4c59dcc491df20e112990997695eb00916a8
     restart: "no"
     user: "0:0"
     cap_drop:
