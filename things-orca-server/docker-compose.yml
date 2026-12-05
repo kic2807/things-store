@@ -24,7 +24,7 @@ services:
   # umbrel user (Docker would create a missing folder as root, which the
   # services could not write to).
   setup:
-    image: ghcr.io/kic2807/orca-server:1.4.287-r4@sha256:52a5d9225a07e2f4702a43b20dfedac2dd42301dfd41870f18d2380bcad82bcd
+    image: ghcr.io/kic2807/orca-server:1.4.290-r4@sha256:b867b43b0c6eb8ffe95bc26a56bb869def6fba737c1ee7e424c5b65dbb9a9fb1
     restart: "no"
     user: "0:0"
     cap_drop:
@@ -41,7 +41,7 @@ services:
   server:
     # Built in this repo from the official release bundle
     # (.github/workflows/build-orca-server.yml).
-    image: ghcr.io/kic2807/orca-server:1.4.287-r4@sha256:52a5d9225a07e2f4702a43b20dfedac2dd42301dfd41870f18d2380bcad82bcd
+    image: ghcr.io/kic2807/orca-server:1.4.290-r4@sha256:b867b43b0c6eb8ffe95bc26a56bb869def6fba737c1ee7e424c5b65dbb9a9fb1
     restart: on-failure
     init: true
     # The agents run as the umbrel user (1000) with no capabilities: no sudo,
@@ -76,7 +76,7 @@ services:
       - /etc/machine-id:/etc/machine-id:ro
 
   tailscale:
-    image: tailscale/tailscale:v1.106.3@sha256:c5566a976f36ba480daa74c8cb059eba6004e902c9998c08ab876a643ce050b4
+    image: tailscale/tailscale:v1.106.4@sha256:f35eb2bb8142b452a8f3bd04b163406200c3a28cb11437b539efdec9bad23a9c
     restart: on-failure
     # Userspace networking: no tun device, no capabilities. The proxies dial
     # out through the tailnet, so the exit node applies to them only.
@@ -144,7 +144,7 @@ services:
     # tailcat forwards ports to its own localhost only, so it shares the
     # server's network namespace (compose recreates it with the server).
     network_mode: "service:server"
-    image: ghcr.io/kic2807/orca-server:1.4.287-r4@sha256:52a5d9225a07e2f4702a43b20dfedac2dd42301dfd41870f18d2380bcad82bcd
+    image: ghcr.io/kic2807/orca-server:1.4.290-r4@sha256:b867b43b0c6eb8ffe95bc26a56bb869def6fba737c1ee7e424c5b65dbb9a9fb1
     restart: on-failure
     init: true
     user: "1000:1000"
