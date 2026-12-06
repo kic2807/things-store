@@ -25,7 +25,7 @@ services:
       - ${APP_DATA_DIR}/data/dind:/var/lib/docker
 
   runner:
-    image: gitea/runner:6.1.0@sha256:09501115b020db95120141bd79ef51fb310f18ef6190f082f8b48a6170c08a2e
+    image: gitea/runner:6.2.0@sha256:925419dcd27524bcd461bb8c8de7dfca5a8bcd9762c61d4135a64d97c848291c
     network_mode: service:dind
     restart: on-failure
     depends_on:
