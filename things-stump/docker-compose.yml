@@ -11,7 +11,7 @@ services:
       PROXY_AUTH_WHITELIST: "/api/*,/opds/*,/kobo/*,/koreader/*"
 
   server:
-    image: aaronleopold/stump:nightly@sha256:cf37d04c2e7566a7444d342eb30a8a66482669312228da4a4f8dffcc301a7635
+    image: aaronleopold/stump:nightly@sha256:479c6a25ff6464f2e340a6a5a031a1fd909983cabeff636b9eca8bd031a7ce71
     restart: on-failure
     environment:
       # The entrypoint creates this user and chowns /config.
