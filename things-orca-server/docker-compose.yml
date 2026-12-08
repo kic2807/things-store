@@ -24,7 +24,7 @@ services:
   # umbrel user (Docker would create a missing folder as root, which the
   # services could not write to).
   setup:
-    image: ghcr.io/kic2807/orca-server:1.4.293-r4@sha256:638cc99e02041891ed2073163f1a9590d1446444759627a32e124ad5aab0f255
+    image: ghcr.io/kic2807/orca-server:1.4.297-r4@sha256:6139045da6aef1d83c9e18c4d4cd694ec6a22fd010fd008ed598c1cd879dde08
     restart: "no"
     user: "0:0"
     cap_drop:
@@ -41,7 +41,7 @@ services:
   server:
     # Built in this repo from the official release bundle
     # (.github/workflows/build-orca-server.yml).
-    image: ghcr.io/kic2807/orca-server:1.4.293-r4@sha256:638cc99e02041891ed2073163f1a9590d1446444759627a32e124ad5aab0f255
+    image: ghcr.io/kic2807/orca-server:1.4.297-r4@sha256:6139045da6aef1d83c9e18c4d4cd694ec6a22fd010fd008ed598c1cd879dde08
     restart: on-failure
     init: true
     # The agents run as the umbrel user (1000) with no capabilities: no sudo,
@@ -144,7 +144,7 @@ services:
     # tailcat forwards ports to its own localhost only, so it shares the
     # server's network namespace (compose recreates it with the server).
     network_mode: "service:server"
-    image: ghcr.io/kic2807/orca-server:1.4.293-r4@sha256:638cc99e02041891ed2073163f1a9590d1446444759627a32e124ad5aab0f255
+    image: ghcr.io/kic2807/orca-server:1.4.297-r4@sha256:6139045da6aef1d83c9e18c4d4cd694ec6a22fd010fd008ed598c1cd879dde08
     restart: on-failure
     init: true
     user: "1000:1000"
