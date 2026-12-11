@@ -29,7 +29,7 @@ services:
   # event and also checks every 3 s. Needs the Docker socket, i.e.
   # root-level access to the host; see README.
   watchdog:
-    image: docker:29.10.1-cli@sha256:b1a3836b91b7e26cfca4bf5d69c14669ac3d0267fefe5646f0ad77c6a7448e6c
+    image: docker:29.10.2-cli@sha256:04cbc2724f4e80bad1647a05ba727c85e1dc6f48a75022438d5865a593109798
     restart: on-failure
     network_mode: none
     environment:
