@@ -5,7 +5,7 @@ version: "3.7"
 
 services:
   dind:
-    image: docker:29.10.1-dind@sha256:5d24ae532c4b32bea8fc5714ec34a7db838c9f668d18b6c772b2415196a2cd83
+    image: docker:29.10.2-dind@sha256:ea4198646b458d9ba65d6d44df09d10552b16f0daf72d19444efbaa0f1c5728e
     # Docker-in-Docker needs privileged mode to run job containers. This is an
     # isolated daemon; the host Docker socket is never mounted.
     privileged: true
