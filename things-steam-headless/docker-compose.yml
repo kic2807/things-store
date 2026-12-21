@@ -150,7 +150,7 @@ services:
   # drop-in runs before Steam. On a GPU without XMX units (N100) activate.sh
   # changes nothing. To turn it off, create home/.xess-xmx/DISABLED.
   xess-xmx:
-    image: ghcr.io/kic2807/xess-xmx:2026.1219.0-r2@sha256:a5f6f4ce302208da153eefab18a625d4a5e13427751aef539a891bf6079527e0
+    image: ghcr.io/kic2807/xess-xmx:2026.1222.0-r2@sha256:0583e65bcfb4b624346e0b4130a2cffc71f4114e4d911f051f97bc301c3c4c98
     restart: "no"
     user: "1000:1000"
     cap_drop:
